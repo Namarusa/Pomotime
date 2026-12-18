@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111412" />
+    <meta name="description" content="Pomotime is a calm, modern pomodoro timer for focused work and refreshing breaks." />
+    <title>Pomotime — Make space for focus</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Pomotime home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 25.5c-5.2 0-9-3.7-9-8.7 0-4.8 3.8-8.8 9-8.8s9 4 9 8.8c0 5-3.8 8.7-9 8.7Z" fill="currentColor" />
+              <path d="M16 8.5c.2-2.8 1.8-4.4 4.5-4.5-.1 2.7-1.6 4.3-4.5 4.5Z" fill="#A8C3A0" />
+              <path d="M16 8.5c-2.4-1.7-4.5-1.5-6.3.4 2.1 1.3 4.1 1.2 6.3-.4Z" fill="#A8C3A0" />
+            </svg>
+          </span>
+          <span>pomotime</span>
+        </a>
+        <button class="icon-button" id="settings-toggle" type="button" aria-label="Open timer settings" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="1.5" />
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.03 1.56V21h-4v-.08A1.7 1.7 0 0 0 8.94 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.57 15 1.7 1.7 0 0 0 3.08 14H3v-4h.08A1.7 1.7 0 0 0 4.6 8.94a1.7 1.7 0 0 0-.34-1.88L4.2 7l2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.57 1.7 1.7 0 0 0 10 3.08V3h4v.08a1.7 1.7 0 0 0 1.06 1.52 1.7 1.7 0 0 0 1.88-.34L17 4.2l2.83 2.83-.06.06A1.7 1.7 0 0 0 19.43 9 1.7 1.7 0 0 0 20.92 10H21v4h-.08A1.7 1.7 0 0 0 19.4 15Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </header>
+
+      <main class="timer-card">
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow">A quieter way to work</p>
+          <h1 id="page-title">Make space for<br /><em>deep focus.</em></h1>
+          <p class="subtitle">One session at a time. No noise, no rush.</p>
+        </section>
+
+        <div class="mode-tabs" aria-label="Timer mode">
+          <button class="mode-tab active" type="button" data-mode="pomodoro" aria-pressed="true">Focus</button>
+          <button class="mode-tab" type="button" data-mode="shortBreak" aria-pressed="false">Short break</button>
+          <button class="mode-tab" type="button" data-mode="longBreak" aria-pressed="false">Long break</button>
+        </div>
+
+        <section class="timer-panel" aria-label="Pomodoro timer">
+          <div class="timer-ring">
+            <svg class="progress-ring" viewBox="0 0 240 240" aria-hidden="true">
+              <circle class="ring-track" cx="120" cy="120" r="108"></circle>
+              <circle class="ring-progress" id="ring-progress" cx="120" cy="120" r="108"></circle>
+            </svg>
+            <div class="timer-content">
+              <span class="timer-label" id="timer-label">Focus session</span>
+              <time class="time-display" id="time-display" datetime="PT25M">25:00</time>
+              <span class="timer-caption" id="timer-caption">Ready when you are</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button class="button button-primary" id="start-button" type="button">
+              <svg class="icon" id="play-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m8 5 11 7-11 7V5Z" fill="currentColor" />
+              </svg>
+              <svg class="icon" id="pause-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" hidden>
+                <path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span id="start-label">Start focus</span>
+            </button>
+            <button class="button button-secondary" id="reset-button" type="button">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4.9 7.6A8 8 0 1 1 4 12M4.9 7.6V3.8m0 3.8h3.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              Reset
+            </button>
+          </div>
+          <p class="shortcut-hint">Press <kbd>Space</kbd> to start or pause</p>
+        </section>
+
+        <section class="session-footer" aria-label="Focus session progress">
+          <div class="session-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="session-status">Session 1 of 4</span>
+          </div>
+          <div class="session-dots" id="session-dots" aria-label="0 of 4 focus sessions complete">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Focus. Breathe. Begin again.</span>
+        <span class="footer-mark">25 / 5</span>
+      </footer>
+    </div>
+
+    <dialog class="settings-dialog" id="settings-dialog" aria-labelledby="settings-title">
+      <div class="settings-header">
+        <div>
+          <p class="eyebrow">Make it yours</p>
+          <h2 id="settings-title">Timer settings</h2>
+        </div>
+        <button class="icon-button" id="settings-close" type="button" aria-label="Close timer settings">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <form id="settings-form">
+        <label class="setting-row" for="focus-duration">
+          <span><strong>Focus</strong><small>Minutes per session</small></span>
+          <input id="focus-duration" name="focusDuration" type="number" min="1" max="120" step="1" value="25" required />
+        </label>
+        <label class="setting-row" for="short-break-duration">
+          <span><strong>Short break</strong><small>Minutes to recharge</small></span>
+          <input id="short-break-duration" name="shortBreakDuration" type="number" min="1" max="60" step="1" value="5" required />
+        </label>
+        <label class="setting-row" for="long-break-duration">
+          <span><strong>Long break</strong><small>Minutes to unwind</small></span>
+          <input id="long-break-duration" name="longBreakDuration" type="number" min="1" max="60" step="1" value="15" required />
+        </label>
+        <div class="setting-row setting-row-static">
+          <span><strong>Long break after</strong><small>Completed focus sessions</small></span>
+          <span class="setting-value">4</span>
+        </div>
+        <button class="button button-primary settings-save" type="submit">Save settings</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
